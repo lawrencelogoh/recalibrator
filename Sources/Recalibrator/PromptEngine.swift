@@ -31,6 +31,9 @@ final class PromptEngine {
     }
 
     func isInActiveWindow(now: Date = Date()) -> Bool {
+        let weekday = Calendar.current.component(.weekday, from: now)
+        guard settingsStore.settings.activeDays.contains(weekday) else { return false }
+
         let nowMinutes = Calendar.current.component(.hour, from: now) * 60
             + Calendar.current.component(.minute, from: now)
         let start = settingsStore.settings.activeStartHour * 60 + settingsStore.settings.activeStartMinute

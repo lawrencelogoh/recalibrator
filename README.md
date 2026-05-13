@@ -1,5 +1,7 @@
 # Recalibrator
 
+**Vibecoded with GLM4.6 and GPT-5.5 low. I don't know Swift, I just needed this app.**
+
 A lightweight macOS background app that periodically shows full-screen recalibration prompts during a configurable daily time window. Designed to help maintain communication discipline by interrupting drift.
 
 ## Requirements

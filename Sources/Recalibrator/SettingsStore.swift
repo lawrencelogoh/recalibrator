@@ -8,6 +8,7 @@ struct AppSettings: Codable {
     var minIntervalMinutes = 60
     var maxIntervalMinutes = 120
     var isEnabled = true
+    var activeDays: [Int] = [1, 2, 3, 4, 5, 6, 7]
 }
 
 final class SettingsStore: ObservableObject {

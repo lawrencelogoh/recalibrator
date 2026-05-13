@@ -1,6 +1,11 @@
 import AppKit
 import SwiftUI
 
+final class KeyableWindow: NSWindow {
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { true }
+}
+
 final class PromptWindowManager {
     private weak var window: NSWindow?
 
@@ -23,7 +28,7 @@ final class PromptWindowManager {
 
         let hosting = NSHostingController(rootView: contentView)
 
-        let win = NSWindow(contentViewController: hosting)
+        let win = KeyableWindow(contentViewController: hosting)
         win.styleMask = [.borderless, .fullSizeContentView]
         win.level = .mainMenu + 1
         win.isOpaque = false

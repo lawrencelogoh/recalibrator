@@ -13,9 +13,9 @@ struct RecalibratorApp: App {
         }
 
         Window("Settings", id: "settings") {
-            SettingsView(settingsStore: appState.settingsStore)
+            SettingsView(settingsStore: appState.settingsStore, storageService: appState.storageService)
                 .environmentObject(appState)
-                .frame(minWidth: 450, minHeight: 380)
+                .frame(minWidth: 520, minHeight: 460)
         }
         .windowResizability(.contentSize)
     }
@@ -30,7 +30,9 @@ struct MenuBarContent: View {
             appState.showPrompt()
         }
         Button("Settings") {
+            NSApp.setActivationPolicy(.regular)
             openWindow(id: "settings")
+            NSApp.activate(ignoringOtherApps: true)
         }
         Divider()
         Button("Quit") {
