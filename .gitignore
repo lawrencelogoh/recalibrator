@@ -1,0 +1,6 @@
+.build/
+*.app
+*.xcworkspace
+*.xcodeproj
+.DS_Store
+Package.resolved
